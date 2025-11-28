@@ -1,0 +1,189 @@
+@import url('https://fonts.cdnfonts.com/css/verdana');
+
+/* style.css — redesign totalmente diferente
+   - Tema claro e colorido
+   - Variáveis CSS, grid responsivo, efeitos de hover/foco
+   - Substitui totalmente o estilo anterior
+*/
+
+:root{
+  --bg-1: #f7fbff;
+  --bg-2: #e8f6ff;
+  --accent-1: #ff9aa2; /* rose */
+  --accent-2: #ffd78a; /* warm */
+  --accent-3: #9be7ff; /* sky */
+  --muted: #6b7785;
+  --card: rgba(255,255,255,0.75);
+  --glass: rgba(255,255,255,0.55);
+  --radius: 14px;
+  --gap: 18px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 10% 10%, var(--bg-2), transparent 10%),
+              radial-gradient(900px 400px at 90% 90%, var(--accent-3), transparent 8%),
+              var(--bg-1);
+  color:#12202b;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:36px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+}
+
+/* Wrapper that replaces the previous .nintendo-container look */
+.nintendo-container{
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:var(--gap);
+  align-items:start;
+}
+
+/* Card principal com glassmorphism */
+.menu-card{
+  background: linear-gradient(180deg, var(--card), rgba(250,250,255,0.6));
+  border-radius:var(--radius);
+  padding:26px;
+  box-shadow: 0 10px 30px rgba(10,30,50,0.08);
+  border:1px solid rgba(18,32,43,0.06);
+  backdrop-filter: blur(6px) saturate(120%);
+}
+
+/* Cabeçalho com marca e título */
+.menu-brand{
+  display:inline-flex;
+  gap:12px;
+  align-items:center;
+  font-weight:800;
+  color:var(--accent-2);
+  letter-spacing:0.6px;
+}
+
+.menu-title{
+  font-size:1.6rem;
+  margin:8px 0 4px 0;
+  color:#0f2630;
+}
+
+.menu-subtitle{
+  color:var(--muted);
+  font-size:0.95rem;
+  margin:0 0 14px 0;
+}
+
+/* Área de galeria — substitui o carrossel por um grid responsivo */
+.switch-carousel{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap:14px;
+  align-items:start;
+}
+
+.game-card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));
+  border-radius:12px;
+  padding:10px;
+  text-align:center;
+  transition: transform 260ms cubic-bezier(.2,.9,.3,1), box-shadow 260ms;
+  cursor:pointer;
+  border:1px solid rgba(8,18,24,0.04);
+  box-shadow: 0 6px 18px rgba(20,40,60,0.05);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  text-decoration:none;
+}
+
+.game-card:focus, .game-card:hover{
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(16,40,70,0.12);
+  outline: none;
+}
+
+/* Imagem/arte do card — faz o corte central e mantém proporção */
+.game-art{
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:10px;
+  object-fit:cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  padding:8px;
+  border: 1px solid rgba(0,0,0,0.04);
+  font-size:2.2rem;
+  font-weight:900;
+  color:#0b2b32;
+  letter-spacing:1px;
+}
+
+/* Título pequeno do jogo/pokemon */
+.game-title{
+  font-weight:700;
+  font-size:0.95rem;
+  color:#0b2b32;
+  margin:6px 0 0 0;
+}
+
+/* Barra lateral à direita com ações e ícones — novo visual */
+.switch-icons{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.icon{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.82));
+  border:1px solid rgba(5,20,30,0.04);
+  color:#0b3b45;
+  font-weight:700;
+  box-shadow: 0 8px 20px rgba(10,30,50,0.05);
+  transition: transform 180ms, box-shadow 180ms;
+}
+.icon:hover{ transform: translateX(6px); box-shadow: 0 14px 36px rgba(10,40,70,0.12); }
+
+/* Estilos alternativos para ícones com cor */
+.icon.accent{ background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); color:#102023 }
+.icon.ghost{ background: transparent; border:1px dashed rgba(8,18,24,0.06) }
+
+/* Pequenos detalhes responsivos */
+@media (max-width:980px){
+  .nintendo-container{ grid-template-columns: 1fr; padding-bottom:40px }
+  .menu-card{ order:2 }
+  .switch-icons{ order:1; display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center }
+}
+
+@media (max-width:520px){
+  body{ padding:18px }
+  .switch-carousel{ grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap:10px }
+  .game-art{ padding:6px }
+  .menu-title{ font-size:1.25rem }
+}
+
+/* Acessibilidade: foco visível para navegação por teclado */
+.game-card:focus-visible,
+.icon:focus-visible{
+  box-shadow: 0 0 0 4px rgba(11, 95, 120, 0.12), 0 12px 30px rgba(10,30,50,0.08);
+  transform: translateY(-6px) scale(1.01);
+}
+
+/* Correções/overrides para classes que existiam no antigo layout — mudar comportamento visual */
+.nintendo-divnovamente{ display:block }
+.img-nintendo{ max-width:100%; height:auto; border-radius:12px }
+
+/* Footer leve (se existir) */
+.footer-credits{ text-align:center; color:var(--muted); font-size:0.85rem; margin-top:18px }
